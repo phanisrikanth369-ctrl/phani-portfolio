@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfolio of Phani Srikanth Lolla - Aspiring Data Scientist, Data Analyst and GenAI Engineer.">
+<title>Phani Srikanth Lolla | Data & AI Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #080e1c;
+    --bg2: #0d1729;
+    --card: #111e33;
+    --blue: #3b82f6;
+    --cyan: #38bdf8;
+    --white: #f8fafc;
+    --muted: #a5b4c8;
+    --border: rgba(148,163,184,.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--white);
+    line-height: 1.7;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+    width: min(1120px, 90%);
+    margin: auto;
+}
+
+section { padding: 95px 0; }
+
+.section-title {
+    text-align: center;
+    font-size: clamp(28px, 4vw, 38px);
+    margin-bottom: 12px;
+}
+
+.section-title span, .gradient-text {
+    background: linear-gradient(90deg, var(--blue), var(--cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.section-subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin: 0 auto 48px;
+    max-width: 650px;
+}
+
+/* NAVIGATION */
+
+header {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8,14,28,.88);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    min-height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span { color: var(--cyan); }
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: .3s;
+}
+
+.nav-links a:hover { color: var(--cyan); }
+
+.menu-toggle {
+    display: none;
+    background: none;
+    color: white;
+    border: 0;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 110px;
+    background:
+        radial-gradient(circle at 80% 35%, rgba(37,99,235,.18), transparent 30%),
+        radial-gradient(circle at 10% 80%, rgba(14,165,233,.10), transparent 30%);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.eyebrow {
+    color: var(--cyan);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.13;
+    margin: 18px 0;
+}
+
+.hero h2 {
+    font-size: clamp(20px, 3vw, 28px);
+    color: var(--muted);
+    min-height: 42px;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 610px;
+    margin: 22px 0 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 23px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    transition: .3s;
+    border: 1px solid var(--blue);
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #2563eb, #0284c7);
+    color: white;
+}
+
+.btn-outline { color: var(--cyan); }
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(37,99,235,.2);
+}
+
+.profile-card {
+    background: linear-gradient(145deg, #142744, #0c1729);
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    padding: 38px 25px;
+    text-align: center;
+    box-shadow: 0 25px 70px rgba(0,0,0,.25);
+}
+
+.avatar {
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    margin: 0 auto 22px;
+    display: grid;
+    place-items: center;
+    font-size: 48px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #2563eb, #06b6d4);
+    border: 5px solid rgba(255,255,255,.1);
+}
+
+.profile-card h3 { font-size: 21px; }
+.profile-card p { color: var(--muted); margin: 5px 0 20px; }
+
+.profile-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 9px;
+}
+
+.tag {
+    background: rgba(59,130,246,.12);
+    color: #93c5fd;
+    border: 1px solid rgba(59,130,246,.2);
+    padding: 6px 12px;
+    border-radius: 30px;
+    font-size: 12px;
+}
+
+/* ABOUT */
+
+.about { background: var(--bg2); }
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.about-text p {
+    color: var(--muted);
+    margin-bottom: 17px;
+}
+
+.info-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.info-row {
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.info-row:last-child { border: 0; }
+.info-row strong { color: var(--cyan); }
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 14px;
+    transition: .3s;
+}
+
+.skill-card:hover, .project-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--blue);
+}
+
+.skill-icon {
+    font-size: 28px;
+    margin-bottom: 12px;
+}
+
+.skill-card h3 { margin-bottom: 12px; }
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skill-list span {
+    color: var(--muted);
+    background: rgba(148,163,184,.08);
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+/* PROJECTS */
+
+.projects { background: var(--bg2); }
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 27px;
+    transition: .3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.project-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.project-icon { font-size: 30px; }
+
+.status {
+    font-size: 11px;
+    color: #86efac;
+    background: rgba(34,197,94,.1);
+    border: 1px solid rgba(34,197,94,.2);
+    border-radius: 20px;
+    padding: 5px 10px;
+}
+
+.status.progress {
+    color: #fcd34d;
+    background: rgba(234,179,8,.1);
+    border-color: rgba(234,179,8,.2);
+}
+
+.project-card h3 { margin-bottom: 10px; }
+
+.project-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.project-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.project-tools span {
+    font-size: 11px;
+    color: #93c5fd;
+    background: rgba(59,130,246,.12);
+    padding: 5px 9px;
+    border-radius: 5px;
+}
+
+.project-link {
+    color: var(--cyan);
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: auto;
+}
+
+/* EDUCATION */
+
+.education-card {
+    max-width: 750px;
+    margin: auto;
+    padding: 30px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    border-radius: 12px;
+}
+
+.education-card p {
+    color: var(--muted);
+    margin-top: 8px;
+}
+
+/* CONTACT */
+
+.contact { background: var(--bg2); }
+
+.contact-card {
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+    background: var(--card);
+    padding: 40px 25px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+}
+
+.contact-card p {
+    color: var(--muted);
+    margin: 15px 0 25px;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.social-links a {
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    border-radius: 7px;
+    color: var(--cyan);
+    font-size: 13px;
+}
+
+.social-links a:hover {
+    background: rgba(59,130,246,.12);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 13px;
+    border-top: 1px solid var(--border);
+}
+
+#topButton {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    width: 43px;
+    height: 43px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--blue);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    display: none;
+}
+
+/* ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    .hero-grid, .about-grid { grid-template-columns: 1fr; }
+    .profile-card { max-width: 430px; margin: auto; }
+    .skills-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 650px) {
+    section { padding: 75px 0; }
+
+    .menu-toggle { display: block; }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        width: 100%;
+        background: #0d1729;
+        padding: 20px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.active { display: flex; }
+
+    .skills-grid, .project-grid { grid-template-columns: 1fr; }
+
+    .hero { padding-top: 130px; }
+    .hero h1 { font-size: 43px; }
+    .hero-buttons .btn { width: 100%; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="container navbar">
+        <a href="#home" class="logo">PHANI<span>.</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+    <div class="container hero-grid">
+        <div class="reveal">
+            <div class="eyebrow">Welcome to my portfolio</div>
+            <h1>Hi, I'm <span class="gradient-text">Phani Srikanth Lolla</span></h1>
+            <h2>I'm an <span id="typing" class="gradient-text">Aspiring Data Scientist</span></h2>
+            <p>
+                BCA graduate passionate about Data Science, Data Analytics and
+                Generative AI. I enjoy working with data, building machine learning
+                projects and exploring AI-powered solutions to real-world problems.
+            </p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">Explore My Projects ↗</a>
+                <a href="https://github.com/phanisrikanth369-ctrl"
+                   target="_blank" rel="noopener" class="btn btn-outline">GitHub Profile</a>
+            </div>
+        </div>
+
+        <div class="profile-card reveal">
+            <div class="avatar">PS</div>
+            <h3>Phani Srikanth Lolla</h3>
+            <p>Data Science & AI Enthusiast</p>
+            <div class="profile-tags">
+                <span class="tag">Python</span>
+                <span class="tag">SQL</span>
+                <span class="tag">Machine Learning</span>
+                <span class="tag">Power BI</span>
+                <span class="tag">Generative AI</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <div class="container">
+        <h2 class="section-title">About <span>Me</span></h2>
+        <p class="section-subtitle">A little introduction about my background and career goals.</p>
+
+        <div class="about-grid">
+            <div class="about-text reveal">
+                <p>
+                    I am a BCA graduate from Jodhpur National University (2025)
+                    with a strong interest in Data Science, Analytics and Artificial Intelligence.
+                </p>
+                <p>
+                    I have completed Data Science and AI course training through
+                    TEKS Academy. Through learning and hands-on projects, I have
+                    been developing my skills in Python, SQL, data analysis,
+                    visualization and machine learning.
+                </p>
+                <p>
+                    My goal is to begin my professional career in a data-focused
+                    role, contribute to real-world projects and continue growing
+                    as a Data Scientist and GenAI Engineer.
+                </p>
+            </div>
+
+            <div class="info-card reveal">
+                <div class="info-row"><strong>Name:</strong> Phani Srikanth Lolla</div>
+                <div class="info-row"><strong>Degree:</strong> Bachelor of Computer Applications</div>
+                <div class="info-row"><strong>Graduation:</strong> 2025</div>
+                <div class="info-row"><strong>Training:</strong> Data Science & AI – TEKS Academy</div>
+                <div class="info-row"><strong>Career Goal:</strong> Data & AI Roles</div>
+                <div class="info-row"><strong>Experience:</strong> Fresher</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+    <div class="container">
+        <h2 class="section-title">Technical <span>Skills</span></h2>
+        <p class="section-subtitle">Technologies and concepts I have been learning and applying in projects.</p>
+
+        <div class="skills-grid">
+            <div class="skill-card reveal">
+                <div class="skill-icon">🐍</div>
+                <h3>Programming</h3>
+                <div class="skill-list">
+                    <span>Python</span><span>SQL</span>
+                </div>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">📊</div>
+                <h3>Data Analytics</h3>
+                <div class="skill-list">
+                    <span>Excel</span><span>Power BI</span><span>Data Cleaning</span><span>Visualization</span>
+                </div>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">🤖</div>
+                <h3>Machine Learning</h3>
+                <div class="skill-list">
+                    <span>Scikit-learn</span><span>Regression</span><span>Classification</span>
+                </div>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">📚</div>
+                <h3>Python Libraries</h3>
+                <div class="skill-list">
+                    <span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span>
+                </div>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">🧠</div>
+                <h3>AI & GenAI</h3>
+                <div class="skill-list">
+                    <span>NLP Concepts</span><span>LLMs</span><span>RAG Concepts</span>
+                </div>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">🛠️</div>
+                <h3>Tools</h3>
+                <div class="skill-list">
+                    <span>Google Colab</span><span>Jupyter</span><span>GitHub</span><span>Streamlit</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+    <div class="container">
+        <h2 class="section-title">My <span>Projects</span></h2>
+        <p class="section-subtitle">Hands-on academic and learning projects demonstrating my growing technical skills.</p>
+
+        <div class="project-grid">
+
+            <article class="project-card reveal">
+                <div class="project-top">
+                    <span class="project-icon">🛒</span>
+                    <span class="status">Completed</span>
+                </div>
+                <h3>E-commerce Price Intelligence</h3>
+                <p>Explored e-commerce product data through data cleaning, analysis and business-focused visualization.</p>
+                <div class="project-tools">
+                    <span>Python</span><span>Power BI</span><span>Data Analysis</span>
+                </div>
+                <a class="project-link" href="https://github.com/phanisrikanth369-ctrl" target="_blank" rel="noopener">View GitHub Profile ↗</a>
+            </article>
+
+            <article class="project-card reveal">
+                <div class="project-top">
+                    <span class="project-icon">📉</span>
+                    <span class="status progress">Project work</span>
+                </div>
+                <h3>Customer Churn Prediction</h3>
+                <p>Worked on a machine learning classification workflow to explore customer churn prediction.</p>
+                <div class="project-tools">
+                    <span>Python</span><span>Pandas</span><span>Machine Learning</span>
+                </div>
+                <a class="project-link" href="https://github.com/phanisrikanth369-ctrl" target="_blank" rel="noopener">View GitHub Profile ↗</a>
+            </article>
+
+            <article class="project-card reveal">
+                <div class="project-top">
+                    <span class="project-icon">🩺</span>
+                    <span class="status">Learning project</span>
+                </div>
+                <h3>Pima Indian Diabetes Prediction</h3>
+                <p>Built a learning project using health-related dataset features to explore data preprocessing and prediction with machine learning.</p>
+                <div class="project-tools">
+                    <span>Python</span><span>Scikit-learn</span><span>Classification</span>
+                </div>
+                <a class="project-link" href="https://github.com/phanisrikanth369-ctrl" target="_blank" rel="noopener">View GitHub Profile ↗</a>
+            </article>
+
+            <article class="project-card reveal">
+                <div class="project-top">
+                    <span class="project-icon">🏠</span>
+                    <span class="status">Learning project</span>
+                </div>
+                <h3>Indian Urban House Price Prediction</h3>
+                <p>Explored a house price prediction project using data analysis and machine learning concepts.</p>
+                <div class="project-tools">
+                    <span>Python</span><span>Data Analysis</span><span>Machine Learning</span>
+                </div>
+                <a class="project-link" href="https://github.com/phanisrikanth369-ctrl" target="_blank" rel="noopener">View GitHub Profile ↗</a>
+            </article>
+
+            <article class="project-card reveal">
+                <div class="project-top">
+                    <span class="project-icon">📈</span>
+                    <span class="status progress">In progress</span>
+                </div>
+                <h3>Sales Data Analysis Dashboard</h3>
+                <p>Developing an industry-style sales analysis workflow using data preparation, SQL queries and dashboard reporting.</p>
+                <div class="project-tools">
+                    <span>Excel</span><span>SQL</span><span>Power BI</span>
+                </div>
+                <a class="project-link" href="https://github.com/phanisrikanth369-ctrl" target="_blank" rel="noopener">View GitHub Profile ↗</a>
+            </article>
+
+            <article class="project-card reveal">
+                <div class="project-top">
+                    <span class="project-icon">💬</span>
+                    <span class="status progress">In progress</span>
+                </div>
+                <h3>PDF RAG Chatbot</h3>
+                <p>Developing a document question-answering workflow using PDF text extraction, chunking, embeddings and vector search.</p>
+                <div class="project-tools">
+                    <span>Python</span><span>RAG</span><span>ChromaDB</span>
+                </div>
+                <a class="project-link" href="https://github.com/phanisrikanth369-ctrl" target="_blank" rel="noopener">View GitHub Profile ↗</a>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+    <div class="container">
+        <h2 class="section-title">Education & <span>Training</span></h2>
+        <p class="section-subtitle">My academic background and professional learning journey.</p>
+
+        <div class="education-card reveal">
+            <h3>🎓 Bachelor of Computer Applications (BCA)</h3>
+            <p>Jodhpur National University</p>
+            <p>Graduation Year: 2025</p>
+            <br>
+            <h3>📘 Data Science and AI Training</h3>
+            <p>TEKS Academy</p>
+            <p>Course training completed</p>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <div class="container">
+        <h2 class="section-title">Let's <span>Connect</span></h2>
+        <p class="section-subtitle">I am interested in entry-level opportunities, learning and collaborating on data and AI projects.</p>
+
+        <div class="contact-card reveal">
+            <h2>Have an opportunity or project in mind?</h2>
+            <p>Feel free to connect with me through GitHub or add your LinkedIn and email details here.</p>
+            <div class="social-links">
+                <a href="https://github.com/phanisrikanth369-ctrl" target="_blank" rel="noopener">GitHub ↗</a>
+                <!-- Replace # with your real LinkedIn profile URL -->
+                <a href="#" onclick="alert('Add your LinkedIn profile URL in the HTML code.'); return false;">LinkedIn – Add URL</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <p>© <span id="year"></span> Phani Srikanth Lolla. Built with HTML, CSS & JavaScript.</p>
+</footer>
+
+<button id="topButton" aria-label="Back to top">↑</button>
+
+<script>
+// Animated role text
+const roles = [
+    "Aspiring Data Scientist",
+    "Data Analyst",
+    "GenAI Engineer"
+];
+
+let roleIndex = 0;
+let charIndex = 0;
+let deleting = false;
+
+function typeRole() {
+    const typing = document.getElementById("typing");
+    const current = roles[roleIndex];
+
+    if (!deleting) {
+        typing.textContent = current.substring(0, charIndex + 1);
+        charIndex++;
+
+        if (charIndex === current.length) {
+            deleting = true;
+            setTimeout(typeRole, 1400);
+            return;
+        }
+    } else {
+        typing.textContent = current.substring(0, charIndex - 1);
+        charIndex--;
+
+        if (charIndex === 0) {
+            deleting = false;
+            roleIndex = (roleIndex + 1) % roles.length;
+        }
+    }
+
+    setTimeout(typeRole, deleting ? 45 : 85);
+}
+
+typeRole();
+
+// Mobile navigation
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("active");
+    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+    link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+    });
+});
+
+// Reveal elements when scrolling
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+// Back to top button
+const topButton = document.getElementById("topButton");
+
+window.addEventListener("scroll", () => {
+    topButton.style.display = window.scrollY > 400 ? "block" : "none";
+});
+
+topButton.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// Automatic copyright year
+document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
